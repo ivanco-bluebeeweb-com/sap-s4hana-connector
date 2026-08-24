@@ -105,7 +105,7 @@ async def sap_s4hana_center_panel(ctx, **kwargs) -> ui.UINode:
     audit_result = await h.audit_sap_access(ctx, AuditAccessParams(connection_id=conn_id))
     if audit_result.success and audit_result.data:
         r = audit_result.data
-        body.append(ui.Stats(stats=[
+        body.append(ui.Stats(children=[
             ui.Stat(label="Available", value=str(r.available_count)),
             ui.Stat(label="Unavailable", value=str(r.unavailable_count)),
         ]))
