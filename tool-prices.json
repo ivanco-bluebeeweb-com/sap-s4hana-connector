@@ -1,0 +1,22 @@
+{
+  "connect_sap_s4hana": 0,
+  "disconnect_sap_s4hana": 0,
+  "list_connections": 0,
+
+  "list_business_partners": 8,
+  "get_business_partner": 8,
+  "list_sales_orders": 8,
+  "get_sales_order": 8,
+  "list_purchase_orders": 8,
+  "get_purchase_order": 8,
+  "list_materials": 8,
+  "get_material_stock": 8,
+  "list_journal_entries": 8,
+  "get_journal_entry": 8,
+
+  "audit_sap_access": 16,
+
+  "create_sales_order": 20,
+  "create_purchase_order": 20,
+  "release_purchase_order": 20
+}
