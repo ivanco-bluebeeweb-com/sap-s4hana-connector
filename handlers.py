@@ -132,7 +132,7 @@ async def disconnect_sap_s4hana(ctx, params: DisconnectSAPS4HANAParams) -> Actio
 @chat.function("list_connections", "List saved SAP S/4HANA tenant connections without exposing credentials.", action_type="read", chain_callable=True, data_model=ConnectionList, event="sap-s4hana-connector.list_connections")
 async def list_connections(ctx, params: NoParams) -> ActionResult:
     """Imperal action: list_connections."""
-    return ActionResult.success(data=ConnectionList(connections=[_connection_entity(item) for item in await _load_connections(ctx)]))
+    return ActionResult.success(data=ConnectionList(connections=[_connection_entity(item) for item in await _load_connections(ctx)]), summary="Connections listed.")
 
 
 async def _no_connection_error() -> ActionResult:
@@ -150,7 +150,7 @@ async def list_business_partners(ctx, params: ListBusinessPartnersParams) -> Act
         items = await client.list_business_partners(params.query, params.top)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=SAPRecordList(title="Business Partners", items=[_record(i, "BusinessPartner") for i in items], total=len(items)))
+    return ActionResult.success(data=SAPRecordList(title="Business Partners", items=[_record(i, "BusinessPartner") for i in items], total=len(items)), summary="Business partners listed.")
 
 
 @chat.function("get_business_partner", "Read one Business Partner in full by its SAP number.", action_type="read", chain_callable=True, data_model=SAPRecord, event="sap-s4hana-connector.get_business_partner")
@@ -164,7 +164,7 @@ async def get_business_partner(ctx, params: GetBusinessPartnerParams) -> ActionR
         item = await client.get_business_partner(params.business_partner_id)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=_record(item, "BusinessPartner"))
+    return ActionResult.success(data=_record(item, "BusinessPartner"), summary="Business partner retrieved.")
 
 
 @chat.function("list_sales_orders", "List Sales Orders, optionally filtered by Sold-to Party.", action_type="read", chain_callable=True, data_model=SAPRecordList, event="sap-s4hana-connector.list_sales_orders")
@@ -178,7 +178,7 @@ async def list_sales_orders(ctx, params: ListSalesOrdersParams) -> ActionResult:
         items = await client.list_sales_orders(params.customer, params.top)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=SAPRecordList(title="Sales Orders", items=[_record(i, "SalesOrder") for i in items], total=len(items)))
+    return ActionResult.success(data=SAPRecordList(title="Sales Orders", items=[_record(i, "SalesOrder") for i in items], total=len(items)), summary="Sales orders listed.")
 
 
 @chat.function("get_sales_order", "Read one Sales Order in full by its number.", action_type="read", chain_callable=True, data_model=SAPRecord, event="sap-s4hana-connector.get_sales_order")
@@ -192,7 +192,7 @@ async def get_sales_order(ctx, params: GetSalesOrderParams) -> ActionResult:
         item = await client.get_sales_order(params.sales_order_id)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=_record(item, "SalesOrder"))
+    return ActionResult.success(data=_record(item, "SalesOrder"), summary="Sales order retrieved.")
 
 
 @chat.function("create_sales_order", "Create a new Sales Order with line items.", action_type="write", chain_callable=True, data_model=SAPRecord, event="sap-s4hana-connector.create_sales_order", effects=["sap_s4hana.sales_order.created"])
@@ -221,7 +221,7 @@ async def list_purchase_orders(ctx, params: ListPurchaseOrdersParams) -> ActionR
         items = await client.list_purchase_orders(params.supplier, params.top)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=SAPRecordList(title="Purchase Orders", items=[_record(i, "PurchaseOrder") for i in items], total=len(items)))
+    return ActionResult.success(data=SAPRecordList(title="Purchase Orders", items=[_record(i, "PurchaseOrder") for i in items], total=len(items)), summary="Purchase orders listed.")
 
 
 @chat.function("get_purchase_order", "Read one Purchase Order in full by its number.", action_type="read", chain_callable=True, data_model=SAPRecord, event="sap-s4hana-connector.get_purchase_order")
@@ -235,7 +235,7 @@ async def get_purchase_order(ctx, params: GetPurchaseOrderParams) -> ActionResul
         item = await client.get_purchase_order(params.purchase_order_id)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=_record(item, "PurchaseOrder"))
+    return ActionResult.success(data=_record(item, "PurchaseOrder"), summary="Purchase order retrieved.")
 
 
 @chat.function("create_purchase_order", "Create a new Purchase Order with line items.", action_type="write", chain_callable=True, data_model=SAPRecord, event="sap-s4hana-connector.create_purchase_order", effects=["sap_s4hana.purchase_order.created"])
@@ -278,7 +278,7 @@ async def list_materials(ctx, params: ListMaterialsParams) -> ActionResult:
         items = await client.list_materials(params.query, params.top)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=SAPRecordList(title="Materials", items=[_record(i, "Material") for i in items], total=len(items)))
+    return ActionResult.success(data=SAPRecordList(title="Materials", items=[_record(i, "Material") for i in items], total=len(items)), summary="Materials listed.")
 
 
 @chat.function("get_material_stock", "Get stock position for a Material, optionally filtered by Plant.", action_type="read", chain_callable=True, data_model=SAPRecordList, event="sap-s4hana-connector.get_material_stock")
@@ -292,7 +292,7 @@ async def get_material_stock(ctx, params: GetMaterialStockParams) -> ActionResul
         items = await client.get_material_stock(params.material, params.plant)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=SAPRecordList(title="Material Stock", items=[_record(i, "Material") for i in items], total=len(items)))
+    return ActionResult.success(data=SAPRecordList(title="Material Stock", items=[_record(i, "Material") for i in items], total=len(items)), summary="Material stock retrieved.")
 
 
 @chat.function("list_journal_entries", "List financial journal entries (accounting document items), optionally filtered by Company Code.", action_type="read", chain_callable=True, data_model=SAPRecordList, event="sap-s4hana-connector.list_journal_entries")
@@ -306,7 +306,7 @@ async def list_journal_entries(ctx, params: ListJournalEntriesParams) -> ActionR
         items = await client.list_journal_entries(params.company_code, params.top)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=SAPRecordList(title="Journal Entries", items=[_record(i, "AccountingDocument") for i in items], total=len(items)))
+    return ActionResult.success(data=SAPRecordList(title="Journal Entries", items=[_record(i, "AccountingDocument") for i in items], total=len(items)), summary="Journal entries listed.")
 
 
 @chat.function("get_journal_entry", "Get a single financial journal entry by document/company code/fiscal year.", action_type="read", chain_callable=True, data_model=SAPRecord, event="sap-s4hana-connector.get_journal_entry")
@@ -320,7 +320,7 @@ async def get_journal_entry(ctx, params: GetJournalEntryParams) -> ActionResult:
         item = await client.get_journal_entry(params.accounting_document, params.company_code, params.fiscal_year)
     except sc.SAPS4HANAError as exc:
         return ActionResult.error(str(exc), code="SAP_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(data=_record(item, "AccountingDocument"))
+    return ActionResult.success(data=_record(item, "AccountingDocument"), summary="Journal entry retrieved.")
 
 
 @chat.function("audit_sap_access", "Build a read-only availability check across the tenant's core OData services (Business Partner, Sales Order, Purchase Order, Material, Journal Entry).", action_type="read", chain_callable=True, data_model=AccessAudit, event="sap-s4hana-connector.audit_sap_access")
@@ -352,4 +352,4 @@ async def audit_sap_access(ctx, params: AuditAccessParams) -> ActionResult:
         checks=checks,
         available_count=available,
         unavailable_count=len(checks) - available,
-    ))
+    ), summary="Sap access audit ready.")
