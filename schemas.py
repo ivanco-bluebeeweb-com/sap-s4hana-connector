@@ -129,10 +129,13 @@ class SAPConnection(sdl.Entity):
 
 
 class ConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[SAPConnection] = Field(default_factory=list)
 
 
 class DeleteResult(sdl.Entity):
+    title: str = ""
     deleted: bool = False
     id: str = ""
 
@@ -144,6 +147,7 @@ class SAPRecord(sdl.Entity):
 
 
 class SAPRecordList(sdl.Entity):
+    id: str = ""
     title: str = ""
     items: list[SAPRecord] = Field(default_factory=list)
     total: int = 0
@@ -158,12 +162,15 @@ class ActionOutcome(sdl.Entity):
 
 
 class Capability(sdl.Entity):
+    id: str = ""
+    title: str = ""
     resource: str = ""
     available: bool = False
     detail: str = ""
 
 
 class AccessAudit(sdl.Entity):
+    id: str = ""
     title: str = ""
     connection_id: str = ""
     checks: list[Capability] = Field(default_factory=list)
