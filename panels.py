@@ -14,8 +14,7 @@ import handlers as h
 
 def _settings_button() -> ui.UINode:
     return ui.Button(
-        "App settings", variant="secondary", size="sm", full_width=True,
-        icon="settings", on_click=ui.Call("__panel__sap_s4hana_settings"),
+        "App settings", variant="secondary", size="sm", icon="settings", on_click=ui.Call("__panel__sap_s4hana_settings"),
     )
 
 
@@ -68,8 +67,7 @@ async def sap_s4hana_connect_panel(ctx, **kwargs) -> ui.UINode:
         ui.Text("Connected tenants", variant="subtitle"),
         _connection_rows(connections),
         ui.Divider(),
-        ui.Button("Open ERP overview", variant="primary", size="sm", full_width=True,
-                  icon="LayoutDashboard", on_click=ui.Call("__panel__sap_s4hana_center")),
+        ui.Button("Open ERP overview", variant="primary", size="sm", icon="LayoutDashboard", on_click=ui.Call("__panel__sap_s4hana_center")),
         ui.Divider(),
         _connect_form(),
         ui.Divider(),
