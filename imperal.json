@@ -1,6 +1,6 @@
 {
   "manifest_schema_version": 3,
-  "sdk_version": "5.11.0",
+  "sdk_version": "6.21.0",
   "app_id": "sap-s4hana-connector",
   "version": "0.1.0",
   "name": "SAP S/4HANA",
@@ -210,6 +210,7 @@
             "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -272,9 +273,6 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "title"
-        ],
         "title": "DeleteResult",
         "type": "object",
         "x-sdl": "entity"
@@ -397,17 +395,12 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -472,10 +465,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "ConnectionList",
         "type": "object",
         "x-sdl": "entity"
@@ -599,15 +588,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -680,9 +663,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "SAPRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -913,15 +893,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -994,9 +968,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "SAPRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -1388,15 +1359,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -1469,9 +1434,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "SAPRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -1979,15 +1941,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2060,9 +2016,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "SAPRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -2186,15 +2139,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2267,9 +2214,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "SAPRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -2392,15 +2336,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2473,9 +2411,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "SAPRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -2630,17 +2565,12 @@
           "Capability": {
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -2713,10 +2643,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
             "title": "Capability",
             "type": "object",
             "x-sdl": "entity"
@@ -2724,15 +2650,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2815,9 +2735,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "AccessAudit",
         "type": "object",
         "x-sdl": "entity"
@@ -2832,7 +2749,7 @@
   "signals": [],
   "schedules": [],
   "required_scopes": [],
-  "icon_size_bytes": 698,
+  "icon_size_bytes": 1943,
   "lifecycle": {
     "health_check": {
       "interval_sec": 60
@@ -2851,15 +2768,6 @@
   ],
   "panels": [
     {
-      "panel_id": "secrets",
-      "slot": "right",
-      "title": "Secrets",
-      "tree": {},
-      "icon": "KeyRound",
-      "refresh": "manual",
-      "center_overlay": false
-    },
-    {
       "panel_id": "sap_s4hana_connect",
       "slot": "left",
       "title": "SAP S/4HANA",
@@ -2867,6 +2775,8 @@
       "icon": "🟦",
       "refresh": "manual",
       "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60,
       "default_width": 340,
       "min_width": 280,
       "max_width": 460
@@ -2878,7 +2788,9 @@
       "tree": {},
       "icon": "",
       "refresh": "manual",
-      "center_overlay": true
+      "center_overlay": true,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "sap_s4hana_center",
@@ -2887,7 +2799,9 @@
       "tree": {},
       "icon": "🟦",
       "refresh": "manual",
-      "center_overlay": true
+      "center_overlay": true,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "sap_s4hana_settings",
@@ -2896,7 +2810,9 @@
       "tree": {},
       "icon": "settings",
       "refresh": "manual",
-      "center_overlay": true
+      "center_overlay": true,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     }
   ]
 }
